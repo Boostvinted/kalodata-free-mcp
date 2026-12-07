@@ -1,7 +1,7 @@
 services:
--type: web
-name: kalodata-free-mcp
-env: python
-plan: free
-buildCommand: pip install -r requirements.txt
-startCommand: python server.py
+    - type: web
+    name: kalodata-free-mcp
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
