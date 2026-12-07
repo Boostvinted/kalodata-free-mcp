@@ -1,5 +1,5 @@
 from fastmcp import FastMCP
-import os, requests
+import os, requests, uvicorn
 
 mcp = FastMCP("kalodata-free")
 KALO_KEY = os.getenv("KALODATA_API_KEY")
@@ -28,4 +28,5 @@ def kalodata_product_rank(region: str = "FR", limit: int = 5) -> str:
     return r.text
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=int(os.getenv("PORT", 8000)), path="/mcp")
+    app = mcp.http_app(path="/mcp")
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", 8000)))
